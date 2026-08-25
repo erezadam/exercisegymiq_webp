@@ -1,0 +1,99 @@
+{
+  "exercise": {
+    "display": "היפ ת'ראסט עם מוט",
+    "slug": "barbell_hip_thrust",
+    "raw_input": "היפטראסט עם מוט"
+  },
+  "stage": "done",
+  "stages": {
+    "kinesiology": {
+      "status": "approved",
+      "content": {
+        "summary": "היפ ת'ראסט עם מוט הוא תרגיל פשיטת ירך מבודד יחסית, המבוצע משכיבה על ספסל. מחקרי EMG מראים שהוא מייצר את אחת הפעילויות הגבוהות ביותר של הגלוטאוס מקסימוס מבין תרגילי השרשרת התחתונה — במיוחד בקצה הנעילה. הברך נשמרת בכ-90° כדי לבודד את עבודת ההאמסטרינגס ולכוון את העומס לישבן.",
+        "meta": {
+          "מישור תנועה": "סגיטלי",
+          "סוג": "Hip-dominant hinge",
+          "שרשרת": "סגורה — פלג גוף תחתון",
+          "ציוד": "מוט אולימפי · ספסל · פד הגנה לאגן"
+        },
+        "primary_movers": [
+          "Gluteus Maximus — מניע ראשי בפשיטת ירך, בעיקר ב-30° העליונים של התנועה",
+          "Hamstrings (Biceps femoris, Semitendinosus, Semimembranosus) — סינרגיסט בפשיטת ירך, פעילות מופחתת בגלל הברך הכפופה"
+        ],
+        "stabilizers": [
+          "Core anterior (Rectus abdominis, Obliques, Transverse abdominis) — מונע הייפר-אקסטנציה מותנית",
+          "Adductor Magnus — תורם משמעותית לפשיטת ירך, מתעורר בעיקר בתחתית התנועה",
+          "Quadriceps — שומר על זווית הברך הקבועה בכ-90°",
+          "Erector Spinae — מתחזק עמוד שדרה ניטרלי לכל אורך התנועה"
+        ],
+        "joint_actions": [
+          "ירך: פשיטה קונצנטרית מ-90° כיפוף עד יישור מלא (0°)",
+          "ברך: סטטית בכ-90° כיפוף לאורך כל התנועה",
+          "אגן: anterior pelvic tilt בתחתית → posterior pelvic tilt בנעילה",
+          "עמוד שדרה מותני: ניטרלי — ללא הייפר-אקסטנציה"
+        ],
+        "phases": {
+          "Setup": "כתפיים נשענות על קצה הספסל, ראש נתמך, רגליים רוחב אגן, מוט מונח על קפל הירך. הסנטר אסוף, מבט קדימה ולמעלה.",
+          "Eccentric · ירידה": "הורדה מבוקרת של האגן לעבר הרצפה בכ-2 שניות. הברכיים נשארות מעל הקרסוליים, ללא קריסה פנימה.",
+          "Concentric · עלייה": "דחיפה דרך מרכז העקב כלפי מעלה, פשיטת ירך עד יצירת קו ישר בין הברך לכתף.",
+          "Lockout · נעילה": "סחיטה אקטיבית של הגלוטאוסים + posterior pelvic tilt קל, ריבס נסגרות, החזקה של 1 שנייה.",
+          "Return": "ירידה מבוקרת חזרה לתחתית — בלי 'נחיתה' של האגן על הקרקע."
+        },
+        "cues": [
+          "סחט את הגלוטס בנעילה — לא רק להרים את האגן",
+          "ריבס פנימה — אין הייפר-אקסטנציה של הגב התחתון בנעילה",
+          "דחיפה דרך מרכז העקב, לא דרך קצות האצבעות",
+          "ברכיים שומרות על רוחב אגן — לא להיפתח החוצה ולא להיכנס פנימה",
+          "סנטר אסוף, מבט קדימה-למעלה — בלי לזרוק את הראש לאחור",
+          "טמפו מומלץ: 2 שניות ירידה, 1 שנייה החזקה בנעילה, 1 שנייה עלייה"
+        ]
+      },
+      "feedback": []
+    },
+    "images": {
+      "status": "approved",
+      "frames": {
+        "start": "/assets/exercises/barbell_hip_thrust/start.png",
+        "mid":   "/assets/exercises/barbell_hip_thrust/mid.png",
+        "end":   "/assets/exercises/barbell_hip_thrust/end.png"
+      },
+      "note": "v3 athletic sculpted anatomical reference (nano_banana_pro 1k 3:4). start/end = bottom (chosen of 3 variants, job 2102be55); mid = top lockout (generated text-only, job 0ef44cfb — reference-edit wouldn't lift the hips). Red overlay marks gluteus maximus + hamstrings; slight bleed onto the anterior thigh is a model limitation in this foreshortened side view.",
+      "feedback": ["סגנון v3: דמות אנטומית אתלטית מפוסלת ומוארת · פנים נייטרליות אנושיות · שרירים פעילים בשכבת אדום חצי-שקופה לפי כיוון הסיבים · רקע לבן עם צל מגע", "תבנית נעולה: app/prompts/anatomical_reference.md"]
+    },
+    "video": {
+      "status": "done",
+      "url": "/assets/exercises/barbell_hip_thrust/motion.mp4",
+      "job_id": "9c3b1b26-02a9-4346-8e35-70f264f99924",
+      "size_kb": 416,
+      "duration_s": 6,
+      "resolution": "480p",
+      "loop": "seamless (start_image == end_image)",
+      "note": "v4 anatomical-reference style. Audio stripped, re-encoded h264 crf20 → 416KB. Hip-extension ROM is shallow (the loop oscillates near the bottom rather than reaching a full tabletop lockout) — inherent to start==end seamless looping.",
+      "feedback": ["≤ 800KB ✓ (416KB)", "לולאה תפר: חוזר לפריים הראשון", "רקע לבן · צל מגע רך · ללא אודיו · ללא טקסט"]
+    }
+  },
+  "log": [
+    { "ts": 1779951395.412, "tag": "INPUT", "msg": "היפטראסט עם מוט" },
+    { "ts": 1779951396.0,   "tag": "PARSE", "msg": "→ barbell_hip_thrust" },
+    { "ts": 1779951410.0,   "tag": "KIN",   "msg": "kinesiology analysis ready · awaiting approval" },
+    { "ts": 1779951613.0,   "tag": "APPROVE", "msg": "kinesiology approved → generating frames" },
+    { "ts": 1779951614.0,   "tag": "GEN",   "msg": "gpt_image_2 ×3 · medium · 1k · 3:4 (cost 6 credits)" },
+    { "ts": 1779951810.0,   "tag": "DONE",  "msg": "3 frames downloaded · mid↔end remapped" },
+    { "ts": 1779952117.0,   "tag": "APPROVE", "msg": "frames approved → submitting video" },
+    { "ts": 1779952118.0,   "tag": "GEN",   "msg": "seedance_2_0 · 720p · 9:16 · 5s · std (cost 22.5 credits)" },
+    { "ts": 1779952790.0,   "tag": "DONE",  "msg": "video downloaded · balance 195.5 cr" },
+    { "ts": 1780027600.0,   "tag": "STYLE", "msg": "user locked anatomical 3D illustration style → regenerating" },
+    { "ts": 1780027620.0,   "tag": "GEN",   "msg": "gpt_image_2 ×3 · anatomical template (cost 6 credits)" },
+    { "ts": 1780027700.0,   "tag": "GEN",   "msg": "seedance_2_0 · new keyframes (cost 22.5 credits)" },
+    { "ts": 1780027830.0,   "tag": "DONE",  "msg": "anatomical style v2 ready · balance 167 cr" },
+    { "ts": 1780030010.0,   "tag": "FIX",   "msg": "video v3 · 480p 6s · looped start→end→start · ≤800KB · white bg" },
+    { "ts": 1780030200.0,   "tag": "DONE",  "msg": "760KB · seamless loop · balance 149 cr" },
+    { "ts": 1780047000.0,   "tag": "STYLE", "msg": "user upgraded style → v3 athletic sculpted anatomical reference figure; locked template app/prompts/anatomical_reference.md" },
+    { "ts": 1780047200.0,   "tag": "GEN",   "msg": "nano_banana_pro · START batch ×3 → picked C (glutes+hams red); rejected 2 earlier (red on quads / mannequin head)" },
+    { "ts": 1780047550.0,   "tag": "GEN",   "msg": "nano_banana_pro · MID lockout text-only (reference-edit kept hips low)" },
+    { "ts": 1780047620.0,   "tag": "GEN",   "msg": "seedance_2_0 · 480p 9:16 6s std · start_image==end_image (seamless loop)" },
+    { "ts": 1780047900.0,   "tag": "DONE",  "msg": "audio stripped · h264 crf20 → 416KB · balance 115 cr · ROM shallow (noted)" }
+  ],
+  "processed_ids": ["1779951395412-67665", "1779951610425-67665", "1779951612808-67665", "1779952116672-67665"],
+  "updated_at": 1780047900.0
+}

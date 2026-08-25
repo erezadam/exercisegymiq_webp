@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GymIQ · מעבדת תרגילים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top__brand">
+      <span class="mark"></span>
+      <div>
+        <p class="brand-name">GymIQ</p>
+        <p class="brand-tag">מעבדת תרגילים · pipeline אינטראקטיבי</p>
+      </div>
+    </div>
+    <div class="top__status mono" id="topStatus">
+      <span class="pulse"></span>
+      <span id="topStatusText">מוכן</span>
+    </div>
+  </header>
+
+  <main class="stack">
+
+    <!-- ── STEP 1 · EXERCISE INPUT ─────────────────────── -->
+    <section class="card card--input" id="cardInput">
+      <header class="card__head">
+        <span class="step-num">01</span>
+        <h2 class="card__title">איזה תרגיל ננתח?</h2>
+        <p class="card__sub">כתוב/י את שם התרגיל בעברית או באנגלית. המערכת תזהה ותציע ניתוח קינסיולוגי לאישור.</p>
+      </header>
+
+      <form class="form" id="exerciseForm" autocomplete="off">
+        <label class="field">
+          <span class="field__label">שם תרגיל</span>
+          <input
+            type="text"
+            id="exerciseInput"
+            name="exercise"
+            placeholder="לדוגמה: סקוואט אחורי · barbell bench press · machine leg press"
+            required
+            autofocus />
+        </label>
+        <button type="submit" class="btn btn--primary" id="analyzeBtn">
+          <span>נתח קינסיולוגית</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <div class="suggest">
+        <span class="suggest__label mono">דוגמאות:</span>
+        <button class="chip" data-suggest="back squat">סקוואט אחורי</button>
+        <button class="chip" data-suggest="barbell bench press">לחיצת חזה</button>
+        <button class="chip" data-suggest="dumbbell lateral raise">הרחקת כתפיים</button>
+        <button class="chip" data-suggest="cable triceps extension">פשיטת מרפק בכבל</button>
+      </div>
+    </section>
+
+    <!-- ── STEP 2 · KINESIOLOGY ANALYSIS ───────────────── -->
+    <section class="card card--analysis" id="cardAnalysis" hidden>
+      <header class="card__head">
+        <span class="step-num">02</span>
+        <h2 class="card__title">ניתוח קינסיולוגי</h2>
+        <p class="card__sub" id="analysisSub">המערכת בוחנת מפרקים, שרירים, ומישור תנועה.</p>
+      </header>
+
+      <div class="card__body">
+        <div class="loading" id="analysisLoading">
+          <div class="breath"></div>
+          <p class="loading__text">מנתחת את התרגיל…</p>
+        </div>
+        <div class="analysis" id="analysisContent" hidden></div>
+      </div>
+
+      <footer class="card__actions" id="analysisActions" hidden>
+        <label class="feedback">
+          <span class="feedback__label">הערות / תיקונים (אופציונלי):</span>
+          <textarea id="analysisFeedback" rows="2" placeholder="לדוגמה: דגש על שילוב מתח בליבה, או תיקון של פאזת ירידה…"></textarea>
+        </label>
+        <div class="actions-row">
+          <button class="btn btn--ghost" data-action="regen-analysis">חידוש עם הערות</button>
+          <button class="btn btn--primary" data-action="approve-analysis">אישור · עבור לתמונות</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ── STEP 3 · FRAMES ─────────────────────────────── -->
+    <section class="card card--frames" id="cardFrames" hidden>
+      <header class="card__head">
+        <span class="step-num">03</span>
+        <h2 class="card__title">שלוש תנוחות</h2>
+        <p class="card__sub">התחלה · אמצע · סיום — מבוסס על הניתוח המאושר.</p>
+      </header>
+
+      <div class="card__body">
+        <div class="frames" id="framesGrid">
+          <figure class="frame" data-pos="start">
+            <div class="frame__plate"><span class="mono">התחלה</span></div>
+            <figcaption>01 · תנוחת פתיחה</figcaption>
+          </figure>
+          <figure class="frame" data-pos="mid">
+            <div class="frame__plate"><span class="mono">אמצע</span></div>
+            <figcaption>02 · נקודת מאמץ מקסימלית</figcaption>
+          </figure>
+          <figure class="frame" data-pos="end">
+            <div class="frame__plate"><span class="mono">סיום</span></div>
+            <figcaption>03 · נעילה / חזרה</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="card__actions" id="framesActions" hidden>
+        <label class="feedback">
+          <span class="feedback__label">הערות לתמונות (אופציונלי):</span>
+          <textarea id="framesFeedback" rows="2" placeholder="לדוגמה: זווית צד · רקע נקי · בלי רעש סביבתי…"></textarea>
+        </label>
+        <div class="actions-row">
+          <button class="btn btn--ghost" data-action="regen-frames">חידוש עם הערות</button>
+          <button class="btn btn--primary" data-action="approve-frames">אישור · צור סרטון</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ── STEP 4 · VIDEO ──────────────────────────────── -->
+    <section class="card card--video" id="cardVideo" hidden>
+      <header class="card__head">
+        <span class="step-num">04</span>
+        <h2 class="card__title">סרטון תנועה</h2>
+        <p class="card__sub">Seedance 2.0 · מבוסס פריימי start &amp; end.</p>
+      </header>
+
+      <div class="card__body">
+        <div class="video-wrap" id="videoWrap">
+          <div class="video-plate">
+            <div class="breath breath--sm"></div>
+            <span class="mono">מעבדת את הסרטון…</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="card__actions" id="videoActions" hidden>
+        <div class="actions-row">
+          <button class="btn btn--ghost" data-action="new-exercise">תרגיל חדש</button>
+          <a class="btn btn--primary" id="videoDownload" download>הורד MP4</a>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <footer class="foot mono">
+    <span id="footLeft">—</span>
+    <span class="foot__sep">·</span>
+    <span id="footRight">state · idle</span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

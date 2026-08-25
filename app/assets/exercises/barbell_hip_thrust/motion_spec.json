@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.3",
+  "exercise_id": "barbell_hip_thrust",
+  "created_at": "2026-05-29T00:00:00Z",
+  "created_by": "agent_04_motion_spec",
+
+  "identity": {
+    "name_he": "היפ ת'ראסט עם מוט",
+    "name_en": "Barbell Hip Thrust",
+    "variation": "barbell_hip_thrust_bench_supported",
+    "equipment": ["barbell", "flat_bench", "weight_plates", "hip_pad"],
+    "equipment_description_en": "Olympic barbell with 45lb plates and a foam hip pad across the hip crease, upper back supported on the edge of a flat bench",
+    "category": "compound_lower_body_hip_dominant"
+  },
+
+  "muscles": {
+    "primary_en": ["Gluteus Maximus", "Hamstrings"],
+    "primary_he": ["ישבן גדול", "ירך אחורית"],
+    "secondary_en": ["Adductor Magnus"],
+    "secondary_he": ["מקרב גדול"],
+    "stabilizers_en": ["Core", "Erector Spinae", "Quadriceps"],
+    "do_not_highlight_en": ["Quadriceps"],
+    "do_not_highlight_he": ["ארבע ראשי / קדמת ירך"]
+  },
+
+  "joints": {
+    "primary": ["hip"],
+    "secondary": ["pelvis"],
+    "fixed": ["knee", "ankle", "shoulder", "lumbar_spine"]
+  },
+
+  "start_pose": {
+    "description_he": "תחתית התנועה — גב עליון וכתפיים נשענים על קצה הספסל, אגן מורד נמוך לעבר הרצפה (כיפוף ירך כ-90 מעלות), כפות רגליים שטוחות ברוחב אגן עם שוקיים אנכיות, ברכיים כפופות כ-90 מעלות, מוט עם פד מונח על קפל הירך, גב ניטרלי, סנטר אסוף.",
+    "description_en": "the bottom position of a barbell hip thrust, with upper back and shoulders resting on the edge of a flat bench, hips lowered toward the floor (hip flexion ~90 degrees), feet flat at hip width and shins vertical, knees bent ~90 degrees, a padded barbell across the hip crease, neutral spine, chin tucked",
+    "joint_angles": {
+      "hip_flexion_deg": 90,
+      "knee_flexion_deg": 90,
+      "ankle_dorsiflexion_deg": 10,
+      "torso_angle_deg": 50
+    }
+  },
+
+  "end_pose": {
+    "description_he": "נעילת tabletop מלאה — אגן מורם בפשיטת ירך מלאה כך שהפלג והירכיים יוצרים קו ישר אופקי מהברך עד הכתף, ישבן נעול בכיווץ אקטיבי עם נטיית אגן אחורית קלה, צלעות מטה (ללא הייפר-אקסטנציה מותנית), שוקיים אנכיות, ברכיים עדיין כ-90 מעלות.",
+    "description_en": "the top lockout of a barbell hip thrust, with hips fully extended so torso and thighs form one straight horizontal tabletop line from knee to shoulder, glutes locked with a slight posterior pelvic tilt, ribs down (no lumbar hyper-extension), shins vertical, knees still bent ~90 degrees, a padded barbell across the hip crease, upper back on the bench edge",
+    "joint_angles": {
+      "hip_flexion_deg": 0,
+      "knee_flexion_deg": 90,
+      "ankle_dorsiflexion_deg": 10,
+      "torso_angle_deg": 0
+    }
+  },
+
+  "range_of_motion": {
+    "description_he": "טווח תנועה מלא — מתחתית עם כיפוף ירך כ-90 מעלות עד פשיטת ירך מלאה בנעילת tabletop (קו ישר ברך→כתף), וחזרה מבוקרת לתחתית. נעילה חלקית שאינה מגיעה לפשיטה מלאה נחשבת כישלון.",
+    "is_full_rom_required": true,
+    "partial_rom_is_failure": true,
+    "min_depth_criterion": "full_hip_extension_torso_and_thighs_form_straight_line_knee_to_shoulder"
+  },
+
+  "motion_path": {
+    "what_must_move": [
+      "hips extend from ~90 degrees flexion to full extension, then flex back under control",
+      "pelvis moves into a slight posterior tilt at lockout and releases on the way down"
+    ],
+    "what_must_stay_fixed": [
+      "knees stay bent at ~90 degrees and at hip width, shins vertical, no inward collapse",
+      "upper back stays pivoting on the bench edge, does not slide off",
+      "lumbar spine stays neutral — no hyper-extension at the top",
+      "feet heels stay planted, no lifting onto toes",
+      "camera frame tripod-locked, no pan or zoom"
+    ],
+    "tempo": {
+      "eccentric_sec": 2.0,
+      "bottom_hold_sec": 0.0,
+      "concentric_sec": 1.5,
+      "top_hold_sec": 1.0,
+      "total_rep_sec": 4.5
+    }
+  },
+
+  "failure_modes": {
+    "partial_rep": "האגן לא מגיע לפשיטת ירך מלאה — עוצר לפני קו ה-tabletop הישר",
+    "lumbar_hyperextension": "הייפר-אקסטנציה של הגב התחתון בנעילה במקום כיווץ ישבן ונטיית אגן אחורית",
+    "knee_drift": "ברכיים נפתחות החוצה או קורסות פנימה לאורך התנועה",
+    "heel_lift": "עקבים עולים מהרצפה והדחיפה עוברת לקצות האצבעות",
+    "floor_bounce": "האגן 'נוחת' ומוקפץ מהרצפה בתחתית במקום ירידה מבוקרת",
+    "neck_extension": "זריקת הראש לאחור במקום סנטר אסוף ומבט קדימה-למעלה"
+  },
+
+  "quality_criteria": {
+    "rom_full": "חובה להגיע לפשיטת ירך מלאה — קו ישר מהברך עד הכתף",
+    "glute_lockout": "כיווץ ישבן אקטיבי ונטיית אגן אחורית קלה בנעילה",
+    "ribs_down": "צלעות מטה, גב מותני ניטרלי, ללא הייפר-אקסטנציה",
+    "knees_stable": "ברכיים יציבות בכ-90 מעלות וברוחב אגן",
+    "heel_drive": "דחיפה דרך מרכז העקב, לא דרך קצות האצבעות",
+    "single_rep_only": "הסרטון מכיל חזרה אחת בלבד, מלאה, עם אקסצנטרי וקונצנטרי אמיתיים"
+  },
+
+  "image_style": {
+    "aesthetic": "professional anatomical fitness training-reference illustration, clean studio-lit anatomy style",
+    "subject": "stylized 3D anatomical model (male) with a smooth matte skinned surface (skin present, NON-photorealistic) — medical exercise-anatomy illustration style, clearly a stylized render and NOT a photograph of a real person; wearing a minimal plain neutral-grey skin-tight compression short covering only the groin and glute crease (no logo, no text); realistic proportions, finely sculpted visible muscle structure with subtle striations, no exaggerated bulk",
+    "body_rendering": "stylized 3D anatomical model with a smooth matte skinned surface (skin present, NON-photorealistic), medical exercise-anatomy illustration style, short hair and calm neutral face, fine anatomical surface detail, clear 3D volume and a sense of life (NOT a smooth gray mannequin, NOT plastic, NOT a photoreal real human)",
+    "equipment_rendering": "all gym equipment rendered in neutral grayscale only (barbell, plates, hip pad, flat bench)",
+    "active_muscles_color": "highlight the gluteus maximus (buttock) and hamstrings (posterior/underside of the thigh) as a semi-transparent red anatomical overlay rendered on top of the body AND on top of the compression short, following muscle-fiber direction (NOT flat solid red), letting underlying form and shadow read through so the working muscle stays fully visible over the garment; secondary adductor magnus in softer red if visible",
+    "background": "clean plain white or very light grey seamless studio, soft contact shadow under the figure, no environment, no gym, no text, no logo",
+    "camera": "three-quarter rear side view from the working side, tripod-locked, centered on subject, wide enough to show full body and equipment",
+    "view_short": "three-quarter rear side view",
+    "camera_rationale": "a three-quarter rear side view is chosen so the front of the thigh (Quadriceps) is turned away from the lens and cannot catch any red overlay, while the gluteus maximus and hamstrings on the posterior chain stay fully visible",
+    "lighting": "directional soft key light from upper-left, soft shadows, clear 3D form",
+    "composition": "single subject centered in frame, bench and barbell positioned naturally, full body visible head to feet",
+    "forbidden": [
+      "absolutely no red on any muscle outside the primary/secondary lists — keep Quadriceps / front of thigh fully grayscale",
+      "no red on quadriceps, no red on front of thigh, no opaque flat red paint",
+      "no colorful clothing",
+      "no gym environment",
+      "no text overlay",
+      "no logo",
+      "no cartoon style",
+      "no photorealistic gym photo",
+      "no real photograph look, no lifelike skin pores — keep it a stylized skinned anatomy render",
+      "no skinless flayed figure, no exposed raw muscle tissue, no gore — skin is present over the muscles",
+      "no smooth featureless mannequin head",
+      "no multiple figures",
+      "no split panels",
+      "no START or END labels in the image itself"
+    ]
+  },
+
+  "poster_composition": {
+    "layout": "two panels side by side, left=start right=end",
+    "divider": "thin vertical line, medium grey, 2px",
+    "labels": {
+      "left": "START",
+      "right": "END",
+      "font": "sans-serif uppercase, grey, placed below each panel"
+    },
+    "aspect_ratio": "16:9 combined",
+    "generated_by": "agent_07 via local composition (PIL), not via image API"
+  }
+}
